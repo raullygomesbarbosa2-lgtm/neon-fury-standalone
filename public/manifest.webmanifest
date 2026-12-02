@@ -1,0 +1,14 @@
+{
+  "name": "Neon Fury: Ruas de Ouro",
+  "short_name": "Neon Fury",
+  "description": "NEON FURY: STICKMAN — RUAS DE OURO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b0a12",
+  "theme_color": "#0b0a12",
+  "icons": [
+    { "src": "./icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

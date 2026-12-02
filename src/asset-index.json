@@ -1,0 +1,397 @@
+[
+  {
+    "type": "tts",
+    "id": "tts_admirador",
+    "file": "./game-assets/tts/tts_admirador@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_aliada",
+    "file": "./game-assets/tts/tts_aliada@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_capanga",
+    "file": "./game-assets/tts/tts_capanga@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_capanga_corrida",
+    "file": "./game-assets/tts/tts_capanga_corrida@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_capanga_taunt",
+    "file": "./game-assets/tts/tts_capanga_taunt@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_casa_mae",
+    "file": "./game-assets/tts/tts_casa_mae@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_casa_mae_nina",
+    "file": "./game-assets/tts/tts_casa_mae_nina@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_casa_narrador",
+    "file": "./game-assets/tts/tts_casa_narrador@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_casa_pai",
+    "file": "./game-assets/tts/tts_casa_pai@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_casa_porta",
+    "file": "./game-assets/tts/tts_casa_porta@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_ch1_hero",
+    "file": "./game-assets/tts/tts_ch1_hero@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_ch1_irma",
+    "file": "./game-assets/tts/tts_ch1_irma@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_ch1_irmao",
+    "file": "./game-assets/tts/tts_ch1_irmao@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_ch1_marina",
+    "file": "./game-assets/tts/tts_ch1_marina@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_ch1_pai",
+    "file": "./game-assets/tts/tts_ch1_pai@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_ch2_narrador",
+    "file": "./game-assets/tts/tts_ch2_narrador@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_civil",
+    "file": "./game-assets/tts/tts_civil@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero",
+    "file": "./game-assets/tts/tts_hero@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_ajuda",
+    "file": "./game-assets/tts/tts_hero_ajuda@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_apresenta",
+    "file": "./game-assets/tts/tts_hero_apresenta@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_aviso",
+    "file": "./game-assets/tts/tts_hero_aviso@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_cidade",
+    "file": "./game-assets/tts/tts_hero_cidade@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_dia",
+    "file": "./game-assets/tts/tts_hero_dia@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_foto",
+    "file": "./game-assets/tts/tts_hero_foto@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_luta",
+    "file": "./game-assets/tts/tts_hero_luta@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_nocaute",
+    "file": "./game-assets/tts/tts_hero_nocaute@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_npc",
+    "file": "./game-assets/tts/tts_hero_npc@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_hero_perigo",
+    "file": "./game-assets/tts/tts_hero_perigo@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_intro",
+    "file": "./game-assets/tts/tts_intro@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_mae",
+    "file": "./game-assets/tts/tts_mae@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_narrador_cap3",
+    "file": "./game-assets/tts/tts_narrador_cap3@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_narrador_final",
+    "file": "./game-assets/tts/tts_narrador_final@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_narrador_intro",
+    "file": "./game-assets/tts/tts_narrador_intro@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_nina_amiga",
+    "file": "./game-assets/tts/tts_nina_amiga@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_nina_chefe",
+    "file": "./game-assets/tts/tts_nina_chefe@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_nina_vila",
+    "file": "./game-assets/tts/tts_nina_vila@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_policia",
+    "file": "./game-assets/tts/tts_policia@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_policia_objetivo",
+    "file": "./game-assets/tts/tts_policia_objetivo@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_radar",
+    "file": "./game-assets/tts/tts_radar@r1.mp3"
+  },
+  {
+    "type": "tts",
+    "id": "tts_vilao",
+    "file": "./game-assets/tts/tts_vilao@r1.mp3"
+  },
+  {
+    "type": "music",
+    "id": "bgm_fight",
+    "file": "./game-assets/music/bgm_fight@r1.mp3"
+  },
+  {
+    "type": "music",
+    "id": "bgm_main",
+    "file": "./game-assets/music/bgm_main@r1.mp3"
+  },
+  {
+    "type": "music",
+    "id": "bgm_story",
+    "file": "./game-assets/music/bgm_story@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_camera",
+    "file": "./game-assets/sound_effect/sfx_camera@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_campainha",
+    "file": "./game-assets/sound_effect/sfx_campainha@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_dodge",
+    "file": "./game-assets/sound_effect/sfx_dodge@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_finisher",
+    "file": "./game-assets/sound_effect/sfx_finisher@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_guard",
+    "file": "./game-assets/sound_effect/sfx_guard@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_hit_heavy",
+    "file": "./game-assets/sound_effect/sfx_hit_heavy@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_hit_light",
+    "file": "./game-assets/sound_effect/sfx_hit_light@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_ko",
+    "file": "./game-assets/sound_effect/sfx_ko@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_tigre_rugido",
+    "file": "./game-assets/sound_effect/sfx_tigre_rugido@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_tigre_rugido_forte",
+    "file": "./game-assets/sound_effect/sfx_tigre_rugido_forte@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_tornado",
+    "file": "./game-assets/sound_effect/sfx_tornado@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_ui",
+    "file": "./game-assets/sound_effect/sfx_ui@r1.mp3"
+  },
+  {
+    "type": "sound_effect",
+    "id": "sfx_whoosh",
+    "file": "./game-assets/sound_effect/sfx_whoosh@r1.mp3"
+  },
+  {
+    "type": "image",
+    "id": "billboard_gang",
+    "file": "./game-assets/image/billboard_gang@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "billboard_hero",
+    "file": "./game-assets/image/billboard_hero@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "emblem_gold",
+    "file": "./game-assets/image/emblem_gold@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "floor_wood",
+    "file": "./game-assets/image/floor_wood@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "keyart_ch1",
+    "file": "./game-assets/image/keyart_ch1@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "keyart_ch2",
+    "file": "./game-assets/image/keyart_ch2@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "keyart_menu",
+    "file": "./game-assets/image/keyart_menu@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "map_city",
+    "file": "./game-assets/image/map_city@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "sign_academia",
+    "file": "./game-assets/image/sign_academia@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "sky_dusk",
+    "file": "./game-assets/image/sky_dusk@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "sky_neon",
+    "file": "./game-assets/image/sky_neon@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_asphalt",
+    "file": "./game-assets/image/tex_asphalt@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_asphalt_city",
+    "file": "./game-assets/image/tex_asphalt_city@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_city_apartment",
+    "file": "./game-assets/image/tex_city_apartment@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_city_house",
+    "file": "./game-assets/image/tex_city_house@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_city_shop",
+    "file": "./game-assets/image/tex_city_shop@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_facade_brick",
+    "file": "./game-assets/image/tex_facade_brick@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_facade_glass",
+    "file": "./game-assets/image/tex_facade_glass@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_grass",
+    "file": "./game-assets/image/tex_grass@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_pavement",
+    "file": "./game-assets/image/tex_pavement@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_shopfront",
+    "file": "./game-assets/image/tex_shopfront@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "tex_sidewalk",
+    "file": "./game-assets/image/tex_sidewalk@r1.png"
+  },
+  {
+    "type": "image",
+    "id": "wall_interior",
+    "file": "./game-assets/image/wall_interior@r1.png"
+  }
+]

@@ -1,0 +1,78 @@
+name: Build and publish independent Neon Fury
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install open-source web dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build self-hosted web game
+        run: npm run build
+      - name: Prepare Android WebView assets
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp -R dist/. android/app/src/main/assets/www/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android SDK
+        run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      - name: Build standalone landscape APK
+        run: gradle -p android :app:assembleDebug --no-daemon --max-workers=2
+      - name: Prepare release artifacts
+        run: |
+          mkdir -p release-files
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-files/Neon-Fury-Ruas-de-Ouro-Standalone.apk
+          sha256sum release-files/Neon-Fury-Ruas-de-Ouro-Standalone.apk > release-files/SHA256SUMS.txt
+          zip -qr release-files/Neon-Fury-Standalone-Source.zip . -x 'node_modules/*' 'dist/*' 'android/app/build/*' '.git/*' 'release-files/*'
+      - name: Publish APK and source archive
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: standalone-${{ github.run_number }}
+          name: Neon Fury: Ruas de Ouro — independente build ${{ github.run_number }}
+          prerelease: true
+          body: |
+            Standalone app bundle using the public game package, locally bundled visual/audio assets and a local compatibility layer based on open-source React and Three.js. No Loopit share-page chrome, remote Loopit runtime, Firebase or online game API is used by the app bundle.
+
+            Landscape immersive Android APK. App/game files are bundled locally; no physical-device testing is claimed. Distribution/commercial rights for any generated content must be checked by the creator before sale.
+          files: |
+            release-files/Neon-Fury-Ruas-de-Ouro-Standalone.apk
+            release-files/SHA256SUMS.txt
+            release-files/Neon-Fury-Standalone-Source.zip
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-22.04
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
