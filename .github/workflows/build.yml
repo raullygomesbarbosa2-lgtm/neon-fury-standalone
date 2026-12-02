@@ -54,7 +54,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: standalone-${{ github.run_number }}
-          name: Neon Fury: Ruas de Ouro — independente build ${{ github.run_number }}
+          name: 'Neon Fury: Ruas de Ouro — standalone build ${{ github.run_number }}'
           prerelease: true
           body: |
             Standalone app bundle using the public game package, locally bundled visual/audio assets and a local compatibility layer based on open-source React and Three.js. No Loopit share-page chrome, remote Loopit runtime, Firebase or online game API is used by the app bundle.
