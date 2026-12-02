@@ -10,3 +10,35 @@ body { touch-action: manipulation; }
 .neon-splash-layer { position: absolute; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; }
 .neon-splash-layer > * { pointer-events: auto; }
 canvas { touch-action: none; }
+
+/* Fixed HUD: keep joystick and action controls anchored to the visible game viewport. */
+.neon-control-dock {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 40 !important;
+  pointer-events: none !important;
+}
+.neon-action-dock {
+  position: fixed !important;
+  right: max(14px, env(safe-area-inset-right)) !important;
+  bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  z-index: 41 !important;
+  flex: none !important;
+  transform-origin: bottom right !important;
+  pointer-events: auto !important;
+}
+.neon-joystick-wrapper {
+  position: fixed !important;
+  left: max(14px, env(safe-area-inset-left)) !important;
+  bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  z-index: 41 !important;
+  flex: none !important;
+}
+@media (max-height: 520px) {
+  .neon-action-dock { transform: scale(.82) !important; }
+  .neon-joystick-wrapper { transform: scale(.9) !important; transform-origin: bottom left !important; }
+}
+@media (max-height: 400px) {
+  .neon-action-dock { transform: scale(.68) !important; }
+  .neon-joystick-wrapper { transform: scale(.78) !important; transform-origin: bottom left !important; }
+}
