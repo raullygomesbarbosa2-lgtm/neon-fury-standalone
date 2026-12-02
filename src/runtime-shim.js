@@ -44,8 +44,7 @@ function loadGameAssets(onProgress) {
         image.src = item.url;
         assetStore.image[item.id] = image;
       } else {
-        const audio = createAudioAsset(item.url);
-        assetStore[item.type][item.id] = audio;
+        assetStore[item.type][item.id] = createAudioAsset(item.url);
       }
     }
     const images = records.filter(x => x.type === 'image');
@@ -65,34 +64,35 @@ function loadGameAssets(onProgress) {
   return preloadPromise;
 }
 
-function AppContainer({ children }) {
+function RuntimeRoot({ children }) {
   const [started, setStarted] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [gameReady, setGameReady] = useState(false);
   const [size, setSize] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
   useEffect(() => {
     const resize = () => setSize({ width: window.innerWidth, height: window.innerHeight });
     window.addEventListener('resize', resize);
     window.addEventListener('orientationchange', resize);
-    loadGameAssets(setProgress).then(() => setLoaded(true));
+    loadGameAssets(setProgress).then(() => setLoaded(true)).catch(() => { setError(true); });
     return () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('orientationchange', resize);
     };
   }, []);
-  const value = useMemo(() => ({ started, setStarted, loaded, progress, size }), [started, loaded, progress, size]);
-  return React.createElement(RuntimeContext.Provider, { value },
-    React.createElement('main', { className: 'neon-root' }, children));
+  const value = useMemo(() => ({ started, setStarted, loaded, error, progress, size, gameReady, setGameReady }), [started, loaded, error, progress, size, gameReady]);
+  return React.createElement(RuntimeContext.Provider, { value }, children);
 }
 
+// In the published game, these are components nested under RuntimeRoot.
+// AppContainer is intentionally just a fragment: game hooks execute above it.
+function AppContainer({ children }) { return React.createElement(React.Fragment, null, children); }
 function GameView({ children }) {
   const ctx = useContext(RuntimeContext);
-  if (!ctx?.started) return null;
-  return React.createElement('div', { className: 'neon-game-view' }, children);
+  return ctx?.started ? React.createElement('div', { className: 'neon-game-view' }, children) : null;
 }
-function SplashScreen({ children }) {
-  return React.createElement('div', { className: 'neon-splash-layer' }, children);
-}
+function SplashScreen({ children }) { return React.createElement('div', { className: 'neon-splash-layer' }, children); }
 function BasicLoading({ children }) {
   const ctx = useContext(RuntimeContext);
   return ctx?.loaded ? null : React.createElement(React.Fragment, null, children);
@@ -115,7 +115,7 @@ function useGameRuntime() {
 }
 function useGameReady({ ready }) {
   const ctx = useContext(RuntimeContext);
-  useEffect(() => { if (ready && ctx?.setGameReady) ctx.setGameReady(true); }, [ready, ctx]);
+  useEffect(() => { if (ready) ctx?.setGameReady(true); }, [ready, ctx]);
 }
 function useAssets() {
   const ctx = useContext(RuntimeContext);
@@ -123,14 +123,14 @@ function useAssets() {
 }
 function useAssetLoader(_manifest, _options) {
   const ctx = useContext(RuntimeContext);
-  return { progress: ctx?.progress || 0, isReady: !!ctx?.loaded, error: null };
+  return { progress: ctx?.progress || 0, isReady: !!ctx?.loaded, error: ctx?.error || null };
 }
 function buildAssetManifest({ declaration, refs, autoPlay } = {}) {
   return { declaration, refs, autoPlay, items: assetIndex };
 }
 
 const exportsForGame = {
-  AppContainer, GameView, SplashScreen, BasicLoading, BasicStartScreen, BasicTimeoutDialog,
+  RuntimeRoot, AppContainer, GameView, SplashScreen, BasicLoading, BasicStartScreen, BasicTimeoutDialog,
   useGameInit, useGameRuntime, useGameReady, useAssets, useAssetLoader, buildAssetManifest,
 };
 
