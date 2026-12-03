@@ -21,7 +21,8 @@ jobs:
       - name: Install open-source web dependencies
         run: npm install --no-audit --no-fund
       - name: Check standalone game script syntax
-        run: node --check public/game.js 2>&1
+        run: >-
+          node -e 'const fs=require("fs"),esbuild=require("esbuild");try{esbuild.transformSync(fs.readFileSync("public/game.js","utf8"),{loader:"js"});console.log("game script syntax OK")}catch(e){console.error(e.errors.map(x=>`${x.text} at ${x.location?.line}:${x.location?.column}`).join("\n"));process.exit(1)}'
       - name: Build self-hosted web game
         run: npm run build
       - name: Prepare Android WebView assets
